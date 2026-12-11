@@ -15,15 +15,41 @@ except ImportError:
     pass  # dotenv not installed; fall back to system environment variables
 
 # ── Connection string ──────────────────────────────────────────────────────────
-# Set DATABASE_URL in your .env file — never hard-code credentials here.
-DATABASE_URL = os.environ.get("DATABASE_URL")
+# Set DATABASE_URL in .env / environment variables or Streamlit Cloud Secrets —
+# never hard-code credentials here.
+def _get_database_url() -> str:
+    """Resolve DATABASE_URL from environment variables or Streamlit Secrets."""
+    url = os.environ.get("DATABASE_URL", "").strip()
+    if url:
+        return url
 
-if not DATABASE_URL:
+    try:
+        import streamlit as st
+
+        if "DATABASE_URL" in st.secrets:
+            secret_url = str(st.secrets["DATABASE_URL"]).strip()
+            if secret_url:
+                return secret_url
+    except (ImportError, FileNotFoundError, KeyError):
+        pass
+    except Exception as exc:
+        raise EnvironmentError(
+            "Failed to read DATABASE_URL from Streamlit Secrets. "
+            "Ensure your Secrets TOML quotes the value, e.g.:\n"
+            '  DATABASE_URL = "postgresql://user:password@host/dbname?sslmode=require"'
+        ) from exc
+
     raise EnvironmentError(
         "DATABASE_URL is not set.\n"
-        "Create a .env file in the project root with:\n"
-        "  DATABASE_URL=postgresql://user:password@host/dbname?sslmode=require"
+        "Set it in one of the following places:\n"
+        "  1. Environment variable or .env file in the project root:\n"
+        "       DATABASE_URL=postgresql://user:password@host/dbname?sslmode=require\n"
+        "  2. Streamlit Community Cloud Secrets (TOML):\n"
+        '       DATABASE_URL = "postgresql://user:password@host/dbname?sslmode=require"'
     )
+
+
+DATABASE_URL = _get_database_url()
 
 
 def _query_public_dns_a(hostname: str, dns_server: str, timeout: float = 2.5) -> Optional[str]:
