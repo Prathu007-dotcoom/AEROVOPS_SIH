@@ -1,0 +1,123 @@
+{
+  "binary_metrics": {
+    "accuracy": 0.9463,
+    "precision": 0.884,
+    "recall": 0.9967,
+    "f1_score": 0.9369,
+    "roc_auc": 0.9981,
+    "false_negative_rate": 0.0033,
+    "true_positives": 1196,
+    "false_negatives": 4,
+    "false_positives": 157,
+    "true_negatives": 1643
+  },
+  "multiclass_classification_report": {
+    "BEARING_VIBRATION": {
+      "precision": 0.9875,
+      "recall": 0.9875,
+      "f1-score": 0.9875,
+      "support": 240.0
+    },
+    "FUEL_SYSTEM": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 240.0
+    },
+    "LOW_OIL_PRESSURE": {
+      "precision": 1.0,
+      "recall": 0.975,
+      "f1-score": 0.9873417721518988,
+      "support": 240.0
+    },
+    "MISFIRE": {
+      "precision": 1.0,
+      "recall": 0.9875,
+      "f1-score": 0.9937106918238994,
+      "support": 240.0
+    },
+    "NONE": {
+      "precision": 0.9873695771554091,
+      "recall": 0.9988888888888889,
+      "f1-score": 0.9930958298812482,
+      "support": 1800.0
+    },
+    "OVERHEATING": {
+      "precision": 0.9912280701754386,
+      "recall": 0.9416666666666667,
+      "f1-score": 0.9658119658119658,
+      "support": 240.0
+    },
+    "accuracy": 0.9906666666666667,
+    "macro avg": {
+      "precision": 0.9943496078884745,
+      "recall": 0.9817592592592592,
+      "f1-score": 0.9879100432781688,
+      "support": 3000.0
+    },
+    "weighted avg": {
+      "precision": 0.9907199919072807,
+      "recall": 0.9906666666666667,
+      "f1-score": 0.9906066523117699,
+      "support": 3000.0
+    }
+  },
+  "confusion_matrix_classes": [
+    "BEARING_VIBRATION",
+    "FUEL_SYSTEM",
+    "LOW_OIL_PRESSURE",
+    "MISFIRE",
+    "NONE",
+    "OVERHEATING"
+  ],
+  "confusion_matrix": [
+    [
+      237,
+      0,
+      0,
+      0,
+      3,
+      0
+    ],
+    [
+      0,
+      240,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      234,
+      0,
+      4,
+      2
+    ],
+    [
+      0,
+      0,
+      0,
+      237,
+      3,
+      0
+    ],
+    [
+      2,
+      0,
+      0,
+      0,
+      1798,
+      0
+    ],
+    [
+      1,
+      0,
+      0,
+      0,
+      13,
+      226
+    ]
+  ]
+}

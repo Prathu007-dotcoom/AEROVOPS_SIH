@@ -1,0 +1,39 @@
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.key
+
+# Encrypted private telemetry
+*.enc
+
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Temporary files
+*.log
+*.tmp
+*.bak
+*.swp
+
+# Streamlit local config/secrets
+.streamlit/
+
+# IDE and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
